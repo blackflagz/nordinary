@@ -1,0 +1,5 @@
+/* Moulay Abdelkader Sbaï (MAS). Headline: titles and big numbers only. Text: everything else. */
+@font-face{font-family:"MAS Headline";src:url(MAS-Headline.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"MAS Headline Small";src:url(MAS-Headline-Small.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"MAS Text";src:url(MAS-Text.woff2) format("woff2");font-weight:100 520;font-display:swap}
+@font-face{font-family:"MAS Text";src:url(MAS-Text-Bold.woff2) format("woff2");font-weight:521 900;font-display:swap}

@@ -1,0 +1,51 @@
+/*! Nordinary, MIT licence, (c) 2026 Hamza Atabrour */
+/* needed by light.js */
+.light{position:relative;isolation:isolate}
+.light-cv{position:absolute;z-index:-3;max-width:none;pointer-events:none}
+.light-two{position:absolute;inset:0;z-index:-3;isolation:isolate;pointer-events:none}
+.light-fill{position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 42%,rgb(0 0 0/.6) 66%,transparent 94%);mask:linear-gradient(#000 42%,rgb(0 0 0/.6) 66%,transparent 94%)}
+/* the button has no lower edge: its top is solid, its lower half melts into its own light */
+.light-button{overflow:visible;background:none!important;border:0;color:var(--l-ink,#050505)}
+.light-button::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:radial-gradient(circle calc(var(--lh,88px)*4.545) at 50% calc(var(--lh,88px)*-3.41),var(--l-top,#d4d8dd) 75%,var(--l-low,#fff) 97%);opacity:calc(1 - var(--on,0));-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.light-button::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--l-rim,#fff);-webkit-mask:linear-gradient(#000 calc(var(--lr,13px)*.4),transparent calc(var(--lr,13px)*1.15));mask:linear-gradient(#000 calc(var(--lr,13px)*.4),transparent calc(var(--lr,13px)*1.15));pointer-events:none}/* the line stops with the round corner: from there the sides open out */
+.light-none.light-button,.light-button[data-flat]{background:var(--l-low,#fff)!important}
+/* switched off: pale all over, and its light stands still. by keyboard: a line under the word, never a box */
+.light-button:is(:disabled,[aria-disabled=true]){opacity:.42;cursor:default}
+.light-button:focus-visible{outline:0;text-decoration:underline 2px;text-underline-offset:.36em}@media(forced-colors:active){.light-button:focus-visible{outline:2px solid}}
+/* the small button, for a row of actions. 36 high, 44 for a finger. data-quiet = only words until you point at it */
+:where(.light-small){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px;border-radius:9px;font:inherit;font-weight:560;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(.light-small[data-quiet]){padding:0 16px}
+.light-small{position:relative;overflow:visible;background:none;border:0;color:var(--l-ink,#050505);transition:color .15s}
+.light-small:not(:has(>.light-two)):is([data-lit],:not([data-quiet])){background:#dfe2e5}
+.light-small[data-quiet]>.light-two{opacity:0;transition:opacity .22s}
+.light-small[data-lit]>.light-two{opacity:1;transition-duration:.12s}
+.light-small[data-quiet]:not([data-lit]){color:color-mix(in srgb,currentColor 76%,transparent)}
+.light-small::before{content:"";position:absolute;inset:-4px 0}
+.light-small:focus-visible{outline:1.5px solid var(--l-word,currentColor);outline-offset:7px}
+.light-small:disabled{opacity:.42;cursor:default}
+@media (forced-colors:active){.light-small{border:1px solid ButtonText;color:ButtonText}}
+/* a thin line on top of the light, so it stays sharp. change it with --light-line */
+.light-aura::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 0 0 1px var(--light-line,var(--l-line,rgb(255 255 255/.75)));pointer-events:none}
+/* a card that is its own progress bar. words marked data-ink are dark on the light and pale beside it */
+.light-load{box-shadow:inset 0 0 0 1px var(--light-line,var(--l-line,rgb(255 255 255/.34)))}
+.light-load [data-ink]{color:transparent;background:linear-gradient(var(--l-way,90deg),var(--l-ink,#050505) var(--at,-1px),var(--ink,var(--l-word,#f4f5f6)) var(--at,-1px));-webkit-background-clip:text;background-clip:text}
+/* a list that runs away above and below its open row. give it any height, 420 px or more */
+.light-list{position:relative;isolation:isolate;overflow:hidden;height:clamp(440px,50vw,720px);contain:layout paint style;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;outline:none}
+.light-list[data-ground=white]{--list-line:rgb(12 14 18/.5);--list-soft:#666c74;--list-on:#0c0e12}
+.light-list:focus-visible::after{content:"";position:absolute;z-index:9;left:32%;right:32%;bottom:0;height:2px;border-radius:1px;background:var(--list-line,rgb(255 255 255/.5))}
+.light-list-hand{position:absolute;left:0;right:0;top:20%;height:60%;touch-action:none}
+.light-list-open{position:absolute;left:0;right:0;top:50%;text-align:center;line-height:1;color:#03131f;pointer-events:none;will-change:transform,opacity}
+.light-list-open span{display:block;margin:0 auto .04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:560;line-height:1.15}
+.light-list-open b{display:block;font-family:var(--light-head,inherit);font-weight:620;letter-spacing:var(--light-head-gap,-.05em);font-variant-numeric:var(--light-head-figures,inherit);white-space:nowrap}
+.light-list-ticks{position:absolute;left:0;top:0;pointer-events:none;color:var(--list-soft,#8a8f96)}
+.light-list-ticks i{position:absolute;left:0;top:0;width:4em;margin-left:-2em;text-align:center;font-style:normal;line-height:1.3}
+.light-list-ticks i{transition:color .15s}
+.light-list-ticks i[data-near],.light-list-ticks i[data-on]{color:var(--list-on,#fff)}
+.light-bars-hits{position:absolute;inset:0 calc(var(--bars-gap,8px)/-2) calc(var(--bars-reach,0px)*-1);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}/* --bars-reach: how far the click also counts below the bars, for example over their names */
+.light-bars-hits button{position:relative;appearance:none;margin:0;padding:0;border:0;background:none;outline:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-bars-hits button:focus-visible::after{content:"";position:absolute;left:28%;right:28%;bottom:0;height:2px;border-radius:1px;background:var(--l-word,currentColor)}
+.light-list-names{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* an icon: a bare line. never a tile, a box or a circle behind it */
+.light-glyph{display:inline-block;width:24px;height:24px;flex:none;vertical-align:middle;--ink:currentColor}
+.light-glyph svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke-width:var(--line,1.8);stroke-linecap:round;stroke-linejoin:round}
+.light-glyph svg path{stroke:color-mix(in srgb,var(--l-icon,#a6e9ff) calc(var(--lit,0)*100%),currentColor)}

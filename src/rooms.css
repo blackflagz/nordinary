@@ -1,0 +1,37 @@
+/*! Nordinary, MIT licence, (c) 2026 Hamza Atabrour */
+/* parts that make room in a line, needed by rooms.js, together with lines.css. colors as in lines.css: every part finds out by itself if it lies on black or on white */
+.light-choose,.light-fold,.light-panel,.light-pick,.light-side{--n-word:#f4f5f6;--n-soft:#9a9ea4;--n-hair:#2f3236;--n-line:#686d74}
+[data-ground=white]:is(.light-choose,.light-fold,.light-panel,.light-pick,.light-side){--n-word:#0c0e12;--n-soft:#62686f;--n-hair:#d6d9de;--n-line:#969ca4}
+/* choose one */
+.light-choose{position:relative;min-width:0;margin:0;padding:0;border:0;color:var(--n-word)}.light-choose>legend{padding:0;margin:0 0 14px;color:var(--n-soft)}
+.light-choose label{position:relative;display:block;padding-block:10px 12px;padding-inline:46px 0;line-height:24px;color:var(--n-soft);cursor:pointer;transition:color .15s;-webkit-tap-highlight-color:transparent}
+.light-choose label:is(:hover,:has(:checked)){color:var(--n-word)}.light-choose label:has(:checked)>span{font-weight:600}
+.light-choose label>span{display:block}.light-choose small{display:block;color:var(--n-soft);font-size:15px;line-height:20px;margin-top:1px}
+.light-choose input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}.light-choose label:has(:disabled){color:var(--n-soft);opacity:.5;cursor:default}
+/* opening section */
+.light-fold{overflow-y:clip;color:var(--n-word)}.light-fold>details{position:relative}
+.light-fold summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px;box-sizing:border-box;padding-block:12px 14px;padding-inline:32px 2px;line-height:26px;list-style:none;color:var(--n-soft);cursor:pointer;outline:0;transition:color .15s;-webkit-tap-highlight-color:transparent}.light-fold summary::-webkit-details-marker{display:none}
+.light-fold summary:is(:hover,:focus-visible,[data-open]){color:var(--n-word)}.light-fold summary[data-open]{font-weight:600}
+.light-fold summary>svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.light-fold summary[data-open]>svg{transform:rotate(180deg)}
+.light-fold-stage{position:absolute;inset:0 0 auto;pointer-events:none;z-index:-1}.light-fold>details{isolation:isolate}
+.light-fold-in{overflow:hidden;box-sizing:border-box;padding-inline:32px 40px;color:var(--n-soft)}.light-fold-in>*{margin-block:0}.light-fold-in>:last-child{padding-bottom:28px}.light-fold-in>*+*{margin-top:12px}
+/* small panel */
+.light-panel{position:fixed;inset:auto;z-index:45;box-sizing:border-box;width:min(340px,calc(100vw - 16px));max-width:none;max-height:none;margin:0;padding:22px 34px 0;border:0;border-radius:0 0 24px 24px;outline:0;overflow:visible;background:none;color:var(--n-word);font:inherit}.light-panel[popover]:not(:popover-open),.light-panel[hidden]{display:none}.light-panel>.light-draw{z-index:-1}.light-panel{isolation:isolate}
+.light-panel>.light-edge{--pad:44px;margin:26px -34px 0}.light-panel .light-opener{display:flex;width:100%}
+/* a name at the start and what is chosen at the end */
+.light-opener>b{margin-inline-start:auto;color:var(--n-word);font-weight:560}
+/* search and choose. the names begin where you type */
+.light-pick{position:relative;display:flex;align-items:center;gap:20px;height:44px;color:var(--n-soft);cursor:text;-webkit-tap-highlight-color:transparent}.light-pick::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--n-line);transition:opacity .15s .1s}.light-pick[data-open]::after{opacity:0;transition:none}.light-pick:not([data-open]):has(input:focus-visible)::after{height:3px;background:var(--n-word)}
+.light-pick>span{flex:none;min-width:64px}.light-pick input:not([type=hidden]){appearance:none;flex:1;min-width:0;height:44px;margin:0;padding:0;border:0;outline:0;background:none;color:var(--n-word);font:inherit;text-align:start;text-overflow:ellipsis;cursor:text}.light-pick input::placeholder{color:var(--n-soft);opacity:1}
+.light-pick>svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:transform .25s}.light-pick[data-open]>svg{transform:rotate(180deg)}.light-pick:is(:hover,[data-open])>svg{color:var(--n-word)}.light-pick:has(:disabled){opacity:.42}
+.light-hang-pick .light-hang-list{margin-top:20px}.light-hang-pick .light-hang-list>div{justify-content:flex-start;padding-inline-start:var(--n-in,22px)}.light-hang-pick .light-hang-list>div>small{margin-inline-start:auto}.light-hang-pick .light-hang-list span{white-space:pre}.light-hang-pick b{color:var(--n-word);font-weight:700}.light-hang-pick [data-on] b{color:inherit}.light-hang-pick [data-on]:has(b){font-weight:450}.light-hang-pick [data-on] b{font-weight:750}
+.light-hang-pick svg{flex:none;width:18px;height:18px;margin-inline-start:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.light-hang-pick small+svg{margin-inline-start:0}.light-hang-pick :is(.light-hang-more,.light-hang-none){padding-inline-start:var(--n-in,22px)}.light-hang-pick .light-hang-none{padding-block:6px 0}
+/* side panel */
+.light-side{position:fixed;inset-block:0;inset-inline:auto 0;z-index:35;box-sizing:border-box;display:flex;flex-direction:column;width:420px;margin:0;border:0;outline:0;isolation:isolate;background:none;color:var(--n-word);--floor:0px}.light-side[data-full]{border-bottom-left-radius:24px;--floor:12px}.light-side-mouth{position:absolute;z-index:36;width:20px;pointer-events:none}.light-side-mouth[hidden]{display:none}.light-side[hidden]{display:none}.light-side>.light-draw{z-index:-1}
+.light-side-in{flex:1;min-height:0;box-sizing:border-box;width:100%;max-width:480px;padding:38px 44px 24px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}.light-side>.light-edge{--pad:44px;flex:none;margin:0 0 var(--floor)}
+:where(.light-side-in) :where(h1,h2,h3){margin:0;padding-inline-end:48px;font:700 27px/36px var(--light-text,inherit);letter-spacing:-.02em}:where(.light-side-in) :where(p){margin:8px 0 0;color:var(--n-soft)}
+/* the numbers of a table never touch the wall */
+.light-table[data-side]{--light-side-end:26px}
+.light-side-shut{appearance:none;position:absolute;z-index:1;top:32px;inset-inline-end:32px;width:44px;height:44px;margin:0;padding:12px;border:0;outline:0;background:none;color:var(--n-soft);cursor:pointer;transition:color .15s;-webkit-tap-highlight-color:transparent}.light-side-shut:is(:hover,:focus-visible){color:var(--n-word)}.light-side-shut svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.light-side-shut:focus-visible::after{content:"";position:absolute;inset:auto 8px 2px;height:3px;background:var(--n-word)}
+@media(max-width:560px){.light-side-in{padding:30px 24px 24px}.light-side>.light-edge{--pad:44px}.light-side-shut{top:22px;inset-inline-end:12px}}
+@media(prefers-reduced-motion:reduce){.light-fold summary>svg,.light-pick>svg{transition:none}}

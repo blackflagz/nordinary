@@ -1,0 +1,56 @@
+/*! Nordinary, MIT licence, (c) 2026 Hamza Atabrour */
+/* needed by wave.js. every shape is drawn behind the real button, input or label. a taller element makes the whole shape bigger */
+.light-wave{display:block}
+.light-wave-tabs,.light-wave-pair,.light-wave-colors{position:relative;display:flex;height:44px}
+.light-wave-tabs>button,.light-wave-pair>button{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;height:100%;text-align:center;font-weight:560;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-wave-tabs>button>svg{width:22px;height:22px;margin-inline-end:8px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.light-wave-tabs.light-wave>button>svg{visibility:hidden}
+/* actions: each one as wide as its word, the line runs on to the end */
+.light-wave-tabs.is-actions>button{flex:0 0 auto;padding:0 clamp(18px,5vw,30px)}
+.light-wave-tabs.light-wave,.light-wave-pair.light-wave,.light-wave-colors.light-wave{display:flex}
+/* the words are drawn with the wave, so they change color exactly at its edge. the real ones stay for screen readers */
+.light-wave-tabs.light-wave>button,.light-wave-pair.light-wave>button{-webkit-text-fill-color:transparent}
+/* the bottom edge of a box that becomes its buttons. --pad = the side padding of the box, 46px lets corner and first button meet in one curve */
+.light-edge{--pad:46px;position:relative;display:flex;align-items:flex-start;gap:34px;height:72px;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
+.light-edge.light-wave{display:flex}
+.light-edge>button,.light-edge>a{all:unset;box-sizing:border-box;position:relative;height:50px;line-height:50px;padding:0 28px;text-align:center;font-weight:600;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-edge>button::after,.light-edge>a::after{content:"";position:absolute;inset:0 -6px -22px}
+.light-edge>:disabled{cursor:default}
+.light-edge.light-wave>button,.light-edge.light-wave>a{-webkit-text-fill-color:transparent}
+.light-edge>button:focus-visible,.light-edge>a:focus-visible{outline:1.5px solid currentColor;outline-offset:4px;border-radius:14px}
+/* with the light on, the focus line is drawn and follows the shape. the clear one shows up when the system forces its own colors */
+.light-edge.light-wave>button:focus-visible,.light-edge.light-wave>a:focus-visible{outline-color:transparent}
+@media(max-width:560px){.light-edge{gap:30px}.light-edge>button,.light-edge>a{padding:0 24px}}
+.light-wave-arrow{all:unset;box-sizing:border-box;position:relative;isolation:isolate;display:inline-block;width:48px;height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-wave-toggle{position:relative;display:inline-flex;align-items:center;gap:24px;min-height:44px;font-weight:560;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-wave-toggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.light-wave-toggle .light-wave-bed{flex:none;width:92px;height:36px;pointer-events:none}
+.light-wave-toggle:has(input:disabled){opacity:.45;pointer-events:none}
+/* a switch in a list of settings: the line under the row rises at its end */
+.light-wave-toggle.is-row{display:flex;align-items:flex-end;justify-content:space-between;gap:0;height:58px}
+.light-wave-toggle.is-row .light-wave-bed{order:2;width:120px}
+.light-wave-toggle.is-row>:not(input):not(.light-wave-bed):not(.light-two){padding-bottom:15px}
+.light-wave-toggle.is-row::after{content:"";position:absolute;inset-inline:0 119px;bottom:0;height:1.2px;background:color-mix(in srgb,currentColor 20%,transparent)}
+.light-wave-slider{display:grid;grid-template-columns:1fr auto;row-gap:15px;font-weight:560;font-variant-numeric:tabular-nums}
+.light-wave-slider.has-sound{grid-template-columns:44px 1fr auto;column-gap:8px}
+.light-wave-slider>label,.light-wave-slider>span{grid-row:1;grid-column:1/-2}
+.light-wave-slider>output{grid-row:1;grid-column:-2/-1}
+.light-wave-slider>input{grid-row:2;grid-column:1/-1;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
+.light-wave-slider>.light-wave-bed{grid-row:2;grid-column:1/-1;height:44px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.light-wave-slider>.light-wave-bed::before{content:"";position:absolute;inset:-6px 0}
+.light-wave-slider.has-sound>input,.light-wave-slider.has-sound>.light-wave-bed{grid-column:2/-1}
+.light-wave-slider>button{all:unset;box-sizing:border-box;position:relative;isolation:isolate;grid-row:2;grid-column:1;width:44px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-wave-slider:has(input:disabled){opacity:.45;pointer-events:none}
+.light-wave-hand{display:flex;width:100%;height:100%;padding-inline-end:14px;box-sizing:border-box}
+.light-wave-hand>button,.light-wave-hand>label{all:unset;position:relative;flex:1 1 0;min-width:0;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.light-wave-hand>[aria-checked=true],.light-wave-hand>.is-on{flex:0 0 var(--wide,100px)}
+.light-wave-hand input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.light-wave-hand label i{position:absolute;inset:0;pointer-events:none}
+/* by keyboard: a line under the one you are on, never a box around it */
+.light-wave-tabs>button,.light-wave-pair>button{position:relative}
+.light-wave-tabs>button:focus-visible::after,.light-wave-pair>button:focus-visible::after,.light-wave-arrow:focus-visible::after,.light-wave-slider>button:focus-visible::after,.light-wave-hand>button:focus-visible::after,.light-wave-hand input:focus-visible+i::after,.light-wave-toggle:has(input:focus-visible)::after{content:"";position:absolute;left:20%;right:20%;bottom:-13px;height:2px;border-radius:1px;background:currentColor}
+.light-wave-arrow:focus-visible::after{left:4px;right:4px;bottom:-2px}.light-wave-slider>button:focus-visible::after{inset-inline:0 8px;bottom:-4px}
+.light-wave-hand>button:focus-visible::after,.light-wave-hand input:focus-visible+i::after{inset-inline:0 2px}.light-wave-hand label:not(.is-on) input:focus-visible+i::after{inset-inline:13px -13px;top:17px;bottom:auto}
+.light-wave-toggle:has(input:focus-visible)::after{left:0;right:0;bottom:-2px}.light-wave-toggle.is-row:has(input:focus-visible)::after{inset-inline:0 119px;bottom:0;background:currentColor}
+.light-wave-slider:has(>input:focus-visible)::after{content:"";grid-row:2;grid-column:1/-1;align-self:end;height:2px;margin-bottom:-9px;border-radius:1px;background:currentColor}.light-wave-slider.has-sound:has(>input:focus-visible)::after{grid-column:2/-1}
+@media (forced-colors:active){.light-wave>.light-two{display:none}.light-wave-tabs.light-wave>button,.light-wave-pair.light-wave>button,.light-edge.light-wave>button,.light-edge.light-wave>a{-webkit-text-fill-color:currentColor}.light-edge>button,.light-edge>a{border:1px solid}.light-wave-tabs>[aria-selected=true],.light-wave-tabs>[aria-checked=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}.light-wave-arrow::before{content:"\2192"}.light-wave-slider>input,.light-wave-toggle input{opacity:1}}

@@ -1,0 +1,8 @@
+/*! MAS fonts, (c) 2026 Hamza Atabrour. Free under the MAS Font Licence 1.0, see fonts/LICENSE.txt */
+/* Moulay Abdelkader Sbaï (MAS), our own type family. Load it once, before the page's own styles.
+   Text: everything that is read, titles and amounts too (bold). Headline: only the one big word of a page. Headline Small: the same letters from 21 to 40 px. */
+@font-face{font-family:"MAS Text";src:url(fonts/MAS-Text.woff2) format("woff2");font-weight:100 520;font-display:swap}
+@font-face{font-family:"MAS Text";src:url(fonts/MAS-Text-Bold.woff2) format("woff2");font-weight:521 900;font-display:swap}
+@font-face{font-family:"MAS Headline";src:url(fonts/MAS-Headline.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"MAS Headline Small";src:url(fonts/MAS-Headline-Small.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--light-text:"MAS Text",system-ui,sans-serif;--light-head:"MAS Headline",system-ui,sans-serif;--light-head-small:"MAS Headline Small",system-ui,sans-serif;--light-head-gap:0em;--light-head-figures:normal}

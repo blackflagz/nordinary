@@ -4,7 +4,7 @@ The code of Nordinary is MIT. The fonts and the sample orders are covered by oth
 
 ## Code
 
-Files: `src/*.js`, `src/*.css`, `react/`, and the pages in `demo/` and `docs/`.
+Files: `src/*.js`, `src/*.css`, `react/`, `index.html`, and the pages in `demo/` and `docs/`.
 
 MIT, see `LICENSE`. Copyright (c) 2026 Hamza Atabrour.
 

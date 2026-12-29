@@ -14,14 +14,12 @@ The name is "ordinary" with an N in front. I started it because UI libraries all
 
 ## Try the demos
 
-[Open the live demo](https://blackflagz.github.io/nordinary/) and drag the N.
+Clone or download the repo and open any of these files in your browser:
 
-- [Every part on its own page](https://blackflagz.github.io/nordinary/docs/), with code you can edit and copy
-- [All the parts on one page](https://blackflagz.github.io/nordinary/demo/)
-- [A dashboard](https://blackflagz.github.io/nordinary/demo/dashboard/) with a year of real shop orders
-- [A sample website](https://blackflagz.github.io/nordinary/demo/website/) built from the 14 website sections
-
-You can also clone or download the repo and open the same pages from your disk.
+- `docs/index.html`: every part on its own page, with code you can edit and copy
+- `demo/index.html`: all the parts on one page
+- `demo/dashboard/index.html`: a dashboard with a year of real shop orders
+- `demo/website/index.html`: a sample website built from the 14 website sections
 
 ## Get started
 
